@@ -53,6 +53,8 @@ async function cargarCatalogo() {
       throw new Error(`el servidor respondió ${respuesta.status}`);
     }
     const datos = await respuesta.json();
+    renderizarFechaCatalogo(datos.actualizado);
+    // TODO B4: crear las filas y reemplazar el contenido de <tbody>
     const filas = datos.libros.map((libro, i) => crearFilaLibro(libro, i + 1));
     cuerpoCatalogo.replaceChildren(...filas);
     estadoCatalogo.textContent = "";
@@ -67,6 +69,31 @@ async function cargarCatalogo() {
     reintentar.addEventListener("click", cargarCatalogo);
     estadoCatalogo.append(reintentar);
   }
+}
+const MESES_CORTOS = [
+  "ene", "feb", "mar", "abr", "may", "jun",
+  "jul", "ago", "sep", "oct", "nov", "dic"
+];
+
+function formatearFechaCorta(isoFecha) {
+  if (typeof isoFecha !== "string") return "";
+  const partes = isoFecha.split("-");
+  if (partes.length !== 3) return isoFecha;
+
+  const anio = Number(partes[0]);
+  const mes = Number(partes[1]);
+  const dia = Number(partes[2]);
+  if (!anio || mes < 1 || mes > 12 || !dia) return isoFecha;
+
+  return `${dia} ${MESES_CORTOS[mes - 1]} ${anio}`;
+}
+
+function renderizarFechaCatalogo(actualizado) {
+  const timeEl = document.querySelector("#catalogo-actualizado");
+  if (!timeEl || !actualizado) return;
+
+  timeEl.dateTime = actualizado;
+  timeEl.textContent = formatearFechaCorta(actualizado);
 }
 
 cargarCatalogo();
