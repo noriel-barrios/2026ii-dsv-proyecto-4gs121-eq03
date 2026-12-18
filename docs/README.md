@@ -1,98 +1,45 @@
-# Laboratorio 3 — Préstamo a domicilio con estilo
+# Biblioteca Universitaria: Préstamo a Domicilio
 
-**Biblioteca Universitaria**
-Desarrollo de Software V · Módulo III: Páginas web y CSS
-Prof. José Peralta B. · Universidad Tecnológica de Panamá, Centro Regional de Veraguas
+Proyecto semestral de Desarrollo de Software V (8400) · II semestre de 2026.
+Universidad Tecnológica de Panamá, Centro Regional de Veraguas · Profesor José Peralta B.
 
----
+## Descripción
 
-## Qué contiene este paquete
+Sitio web que explica el servicio de préstamo a domicilio, muestra los ejemplares disponibles y permite consultar y renovar los préstamos de una cuenta. Incluye un formulario de solicitud y una página de créditos.
 
-| Archivo | Qué es |
-| --- | --- |
-| `assets/css/base.css` | Hoja del integrante A: variables, tipografía, cabecera, menú, distribución y pie. Con sus secciones comentadas y vacías. |
-| `assets/css/tablas.css` | Hoja del integrante B: las dos tablas del catálogo. |
-| `assets/css/formularios.css` | Hoja del integrante C: el formulario de préstamo. |
-| `assets/fonts/lora-700.woff2` | Fuente Lora (negrita) para los títulos, alojada en el sitio. |
-| `assets/fonts/OFL.txt` | Licencia de la fuente (SIL Open Font License). Se conserva junto a ella. |
-| `README.md` | Este archivo. Sustituye al del Laboratorio 2. |
+La solución utiliza HTML5, CSS3 y JavaScript nativos. Los datos del catálogo y de la cuenta se cargan desde archivos JSON mediante HTTP. El sitio es estático: las renovaciones se mantienen en memoria hasta recargar la página y el formulario valida los datos sin registrarlos en un servidor.
 
-## Qué vas a construir
+## Equipo 03 · Grupo 4GS121
 
-El sitio del Laboratorio 2 **con su diseño**: las mismas tres páginas, sin
-contenido nuevo, ahora con tres hojas de estilo escritas por el equipo, solo
-con CSS (sin Bootstrap ni otro framework).
+| Integrante | Código | Aporte |
+| --- | --- | --- |
+| Noriel Barrios | 4GS121-03 | RC1: página de créditos |
+| Victorio Cibala | 4GS121-04 | RC2: fecha de actualización del catálogo |
+| Hector Uribe | 4GS121-15 | RC3: aviso de renovación legible |
 
-| Ejercicio | Hoja | Página donde se ve | Qué practica |
-| --- | --- | --- | --- |
-| E01 | `base.css` | Las tres | Variables, fuente propia, cabecera y menú con Flexbox, distribución con Grid y *Mobile First*. |
-| E02 | `tablas.css` | `catalogo.html` | Tablas legibles y adaptables: contenedor desplazable, columna fija con `sticky`, estados. |
-| E03 | `formularios.css` | `prestamo.html` | Formulario en una columna en el teléfono y dos desde 48em, estados de validación y objetivos de 24 px. |
+## Cómo abrir el proyecto
 
-## Se trabaja en equipo
+- Sitio publicado: https://noriel-barrios.github.io/2026ii-dsv-proyecto-4gs121-eq03/
+- Repositorio: https://github.com/noriel-barrios/2026ii-dsv-proyecto-4gs121-eq03
 
-Los mismos equipos del Laboratorio 2, en un **repositorio nuevo**:
+Para ejecutarlo localmente, descarga o clona el repositorio y abre la carpeta `docs/` con Live Server. También puedes ejecutar desde esa carpeta:
 
-| Dónde | Qué va |
-| --- | --- |
-| `2026ii-dsv-lab03-4gs121-eqEE` | El repositorio del equipo para este laboratorio. Parte de una copia del `docs/` del Laboratorio 2. |
-| `docs/modulos/m03-css/lab03-biblioteca/` | La copia final en el portafolio de **cada** integrante. |
-
-## Dónde va
-
-```
-lab03-biblioteca/
-├── README.md                 ← este archivo
-├── index.html                ← nuevas hojas y aria-current
-├── catalogo.html             ← ídem + dos clases de estado
-├── prestamo.html             ← nuevas hojas y aria-current
-└── assets/
-    ├── css/
-    │   ├── base.css          ← E01 (A)
-    │   ├── tablas.css        ← E02 (B)
-    │   └── formularios.css   ← E03 (C)
-    ├── fonts/                ← Lora y su licencia
-    └── img/logo-biblioteca.svg
+```bash
+python -m http.server 8000
 ```
 
-`biblioteca-base.css` del Laboratorio 2 **se elimina**: la sustituyen las tres
-hojas.
+Abre http://localhost:8000/ en el navegador. Es necesario un servidor HTTP para que el menú y los datos JSON se carguen correctamente.
 
-## Cómo empezar
+## Estructura
 
-1. Un integrante crea el repositorio del equipo, público, añade a los demás
-   como colaboradores y sube el `docs/` del Laboratorio 2.
-2. En una primera rama, ese integrante sustituye el `README.md`, copia la
-   carpeta `assets/` de este paquete, elimina `biblioteca-base.css` y enlaza
-   las tres hojas en las tres páginas. La fusiona con un pull request.
-3. Después, cada integrante trabaja su hoja en una rama propia; la integra
-   con un pull request que revisa otro integrante.
+- `index.html`: descripción del servicio y reglas de préstamo.
+- `catalogo.html`: colección general, fecha de actualización y préstamos activos.
+- `prestamo.html`: formulario de solicitud.
+- `creditos.html`: equipo, proyecto, fuentes y licencias.
+- `menu.html`: menú compartido.
+- `data/`: archivos JSON del catálogo y la cuenta.
+- `assets/`: hojas de estilo, scripts, fuente tipográfica y logotipo.
 
-## Antes de entregar
+## Fuentes y licencias
 
-1. Revisa las tres páginas a **320 px**, a **768 px** y a **1280 px** con el
-   modo dispositivo (**Ctrl+Shift+M**) y la consola abierta (**F12** o
-   **Ctrl+Shift+I**): sin desplazamiento horizontal y sin recursos bloqueados.
-2. Valida las tres hojas en <https://jigsaw.w3.org/css-validator/> y pasa
-   Lighthouse (accesibilidad 90 o más) en las tres páginas.
-3. Cada integrante copia la versión final en
-   `docs/modulos/m03-css/lab03-biblioteca/` de su portafolio y registra la
-   ficha del laboratorio en `docs/modulos/index.html`.
-4. Confirma y sube, desde tu portafolio:
-
-   ```bash
-   git add docs/modulos/m03-css/lab03-biblioteca docs/modulos/index.html
-   git commit -m "Laboratorio 3: diseño del sitio de préstamo a domicilio"
-   git push
-   ```
-
-5. Cada integrante sube a Moodle la evidencia del equipo, con **su** nombre de
-   archivo (`4GS121-NN_Apellido-Nombre_M03_Lab03.pdf`) y **sus** conclusiones.
-
-## Recuerda
-
-- Los datos del equipo siguen **en la cabecera** de las tres páginas.
-- La política de seguridad no cambia: la fuente va alojada en el sitio, así que
-  `'self'` basta.
-- Nada de `!important`, de anchos fijos en `px` para el diseño ni de
-  `user-scalable=no`.
+Reglamento de Servicios Bibliotecarios del Sistema de Bibliotecas de la UTP, citado en el sitio. La fuente Lora se distribuye bajo la SIL Open Font License, incluida en `assets/fonts/OFL.txt`.
