@@ -1,0 +1,24 @@
+.equipo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--e2);
+}
+
+.equipo article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e1);
+  padding: var(--e2);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.equipo p {
+  margin: 0;
+}
+
+.equipo a {
+  margin-block-start: auto;
+  align-self: flex-start;
+}
