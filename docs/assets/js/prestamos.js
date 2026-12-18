@@ -14,13 +14,19 @@ const avisoRenovacion = document.querySelector("#aviso-renovacion");
 let cuenta = null; // los datos de la cuenta, cuando lleguen
 
 // Funciones auxiliares YA RESUELTAS
+// RC3 formatearFecha("2026-12-01") → "1 dic 2026"
+// Un solo formato legible: lo usan la tabla y el aviso de renovación.
+function formatearFecha(iso) {
+  return new Date(`${iso}T12:00`).toLocaleDateString("es-PA", {
+    day: "numeric", month: "short", year: "numeric",
+  });
+}
+
 // crearFecha("2026-11-24") → <time datetime="2026-11-24">24 nov 2026</time>
 function crearFecha(iso) {
   const time = document.createElement("time");
   time.dateTime = iso;
-  time.textContent = new Date(`${iso}T12:00`).toLocaleDateString("es-PA", {
-    day: "numeric", month: "short", year: "numeric",
-  });
+  time.textContent = formatearFecha(iso);
   return time;
 }
 
@@ -111,7 +117,7 @@ cuerpoPrestamos.addEventListener("click", (evento) => {
   prestamo.devolver = sumarDias(prestamo.devolver, DIAS_POR_RENOVACION);
   pintarPrestamos();
   avisoRenovacion.textContent =
-    `Renovaste «${prestamo.titulo}». Nueva fecha de devolución: ${prestamo.devolver}.`;
+    `Renovaste «${prestamo.titulo}». Nueva fecha de devolución: ${formatearFecha(prestamo.devolver)}.`; // RC3: fecha legible, no 2026-12-01
 });
 
 // C5 cargarPrestamos(): fetch y estados, igual que el catálogo.
